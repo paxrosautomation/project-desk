@@ -19,4 +19,9 @@ Action items get buried in them. Project Desk turns unstructured notes into a cl
 ```bash
 npm install
 npm run dev
+```
 
+Then open http://localhost:5173.
+
+## Status
+Day 1 of a 10-day build: project scaffold and README.
