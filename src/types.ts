@@ -7,5 +7,13 @@ export type ActionItem = {
   dueDate: string
   status: Status
   priority: Priority
-  
+}
+export type OpenQuestion = {
+  id: number
+  question: string
+  askedBy: string
+}
+export type ExtractionResult = {
+  actionItems: ActionItem[]
+  openQuestions: OpenQuestion[]
 }
