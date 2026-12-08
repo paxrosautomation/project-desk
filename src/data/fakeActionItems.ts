@@ -7,6 +7,7 @@ export const fakeActionItems: ActionItem[] = [
     owner: 'Maria',
     dueDate: '2026-12-11',
     status: 'In progress',
+    priority: 'High',
   },
   {
     id: 2,
@@ -14,6 +15,7 @@ export const fakeActionItems: ActionItem[] = [
     owner: 'Dev',
     dueDate: '2026-12-09',
     status: 'Not started',
+    priority: 'Medium',
   },
   {
     id: 3,
@@ -21,5 +23,6 @@ export const fakeActionItems: ActionItem[] = [
     owner: 'Sam',
     dueDate: '2026-12-15',
     status: 'Done',
+    priority: 'Low',
   },
 ]

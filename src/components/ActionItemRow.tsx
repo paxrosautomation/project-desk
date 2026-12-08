@@ -12,6 +12,7 @@ function ActionItemRow({ item }: ActionItemRowProps) {
         <span>Owner: {item.owner}</span>
         <span>Due: {item.dueDate}</span>
         <span className="status">{item.status}</span>
+        <span>Priority: {item.priority}</span>
       </p>
     </li>
   )
