@@ -1,11 +1,33 @@
+import { useState } from 'react'
+import type { ActionItem } from './types'
+import { fakeActionItems } from './data/fakeActionItems'
+import NotesInput from './components/NotesInput'
+import ExtractButton from './components/ExtractButton'
+import ActionItemList from './components/ActionItemList'
+import './App.css'
+
 function App() {
+  const [notes, setNotes] = useState('')
+  const [items, setItems] = useState<ActionItem[]>([])
+
+  function handleExtract() {
+    // Day 2: fake data only. Later this will call the AI.
+    setItems(fakeActionItems)
+  }
+
   return (
     <main>
       <h1>Project Desk</h1>
-      <p>
+      <p className="intro">
         Paste meeting notes or an RFI to pull out action items, owners,
         due dates and open questions.
       </p>
+
+      <NotesInput value={notes} onChange={setNotes} />
+      <ExtractButton onClick={handleExtract} disabled={notes.trim() === ''} />
+
+      <h2>Action items</h2>
+      <ActionItemList items={items} />
     </main>
   )
 }
