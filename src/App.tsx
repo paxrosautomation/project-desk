@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ActionItem } from './types'
-import { fakeActionItems } from './data/fakeActionItems'
+import { fakeExtraction } from './data/fakeExtraction'
 import NotesInput from './components/NotesInput'
 import ExtractButton from './components/ExtractButton'
 import ActionItemList from './components/ActionItemList'
@@ -12,7 +12,7 @@ function App() {
 
   function handleExtract() {
     // Day 2: fake data only. Later this will call the AI.
-    setItems(fakeActionItems)
+    setItems(fakeExtraction.actionItems)
   }
 
   return (
