@@ -1,18 +1,20 @@
 import { useState } from 'react'
-import type { ActionItem } from './types'
-import { fakeActionItems } from './data/fakeActionItems'
+import type { ActionItem, OpenQuestion } from './types'
+import { fakeExtraction } from './data/fakeExtraction'
 import NotesInput from './components/NotesInput'
 import ExtractButton from './components/ExtractButton'
 import ActionItemList from './components/ActionItemList'
 import './App.css'
+import OpenQuestionList from './components/OpenQuestionList'
 
 function App() {
   const [notes, setNotes] = useState('')
   const [items, setItems] = useState<ActionItem[]>([])
-
+  const [questions, setQuestions] = useState<OpenQuestion[]>([])
   function handleExtract() {
-    // Day 2: fake data only. Later this will call the AI.
-    setItems(fakeActionItems)
+
+    setQuestions(fakeExtraction.openQuestions)
+    setItems(fakeExtraction.actionItems)
   }
 
   return (
@@ -28,6 +30,8 @@ function App() {
 
       <h2>Action items</h2>
       <ActionItemList items={items} />
+      <h2>Open Questions</h2>
+      <OpenQuestionList questions={questions} />
     </main>
   )
 }
