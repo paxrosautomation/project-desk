@@ -4,7 +4,7 @@ export type ActionItem = {
   id: number
   task: string
   owner: string
-  dueDate: string
+  dueDate?: string
   status: Status
   priority: Priority
 }
