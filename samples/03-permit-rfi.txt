@@ -1,0 +1,23 @@
+RFI #014 - Response Required
+Project: Harbor Street Mixed-Use Development
+From: City of Westbrook Building Department (Plan Reviewer: J. Morales)
+To: Priya Shah, Project Engineer
+Date issued: 9 Dec
+Response due: 23 Dec
+
+The building permit application cannot be approved until the following items are addressed:
+
+1. Stormwater: The submitted calculations use the 2015 rainfall intensity tables. Resubmit using the current 2024 IDF curves. (Assign to civil - Dana Ortiz.)
+
+2. Accessibility: Sheet A-201 does not show the required clear floor space at the level 2 accessible washroom. Revise and resubmit. Ravi Patel to update the architectural sheet.
+
+3. Fire separation: Provide the fire separation rating between the parking garage and the residential lobby. Ken Watanabe to provide the rating and supporting detail. This item is critical - the permit cannot proceed without it.
+
+4. Traffic: A construction traffic management plan is required before any work on the public right-of-way. Responsible party not yet identified.
+
+5. Signatures: Two structural drawings (S-301, S-302) are missing the engineer's seal. Ken to re-seal and re-upload.
+
+Questions from the reviewer:
+- Will the project use the city's sidewalk closure process or a private traffic control company?
+- Is the rooftop solar array included in this permit or under a separate electrical permit?
+- Has the developer confirmed the number of affordable units listed in the zoning summary?
