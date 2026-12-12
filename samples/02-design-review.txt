@@ -1,0 +1,23 @@
+60% Design Review - Building C Mechanical & Structural
+Date: Thursday 10 Dec
+Attendees: Priya Shah, Ken Watanabe (Structural), Alicia Gomez (Mechanical), Ravi Patel (Architect)
+
+1. Roof loading
+Ken presented the roof framing. Alicia's new rooftop AHU is 1,200 kg heavier than what Ken designed for. Ken will re-check the roof beams with the new unit weight by 18 Dec. This is high priority - it could change the steel order.
+
+2. Ceiling space clash
+Ravi said the main supply duct clashes with the transfer beam on grid line D. Alicia and Ken to meet and resolve the clash; Alicia owns the action. Target end of next week.
+
+3. Fire rating
+Ravi confirmed the stair core needs a 2-hour rating. Already done in the model - Ken marked this as complete.
+
+4. Equipment schedule
+Alicia is partway through updating the equipment schedule with final selections from the vendor. In progress.
+
+5. Drawing set
+Priya will issue the updated 60% drawing set to the client after all comments are closed. No date set.
+
+Questions raised:
+- Ravi: Can the AHU move to the east side of the roof to sit over the core walls instead?
+- Alicia: Has the client approved the switch from chilled beams to VAV boxes? Nobody had confirmation.
+- Ken asked whether we have the updated geotech report for the foundations yet.
