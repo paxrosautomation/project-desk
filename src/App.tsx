@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ActionItem, OpenQuestion } from './types'
-import { fakeExtraction } from './data/fakeExtraction'
+import { extractFromNotes } from './api'
 import NotesInput from './components/NotesInput'
 import ExtractButton from './components/ExtractButton'
 import ActionItemList from './components/ActionItemList'
@@ -11,10 +11,20 @@ function App() {
   const [notes, setNotes] = useState('')
   const [items, setItems] = useState<ActionItem[]>([])
   const [questions, setQuestions] = useState<OpenQuestion[]>([])
-  function handleExtract() {
-
-    setQuestions(fakeExtraction.openQuestions)
-    setItems(fakeExtraction.actionItems)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  async function handleExtract() {
+    setLoading(true)
+    setError(null)
+    try {
+      const result = await extractFromNotes(notes)
+      setItems(result.actionItems)
+      setQuestions(result.openQuestions)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong.')
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -26,8 +36,9 @@ function App() {
       </p>
 
       <NotesInput value={notes} onChange={setNotes} />
-      <ExtractButton onClick={handleExtract} disabled={notes.trim() === ''} />
-
+      <ExtractButton onClick={handleExtract} disabled={notes.trim() === '' || loading} />
+        {loading && <p className="status">Extracting… this can take a few seconds.</p>}
+        {error && <p className="error" role="alert">{error}</p>}
       <h2>Action items</h2>
       <ActionItemList items={items} />
       <h2>Open Questions</h2>

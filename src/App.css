@@ -81,3 +81,15 @@ main {
 .empty {
   font-size: 15px;
 }
+.status {
+  color: #555;
+  font-style: italic;
+}
+
+.error {
+  color: #b00020;
+  background: #fdecea;
+  border: 1px solid #f5c2c0;
+  padding: 0.75rem;
+  border-radius: 6px;
+}
