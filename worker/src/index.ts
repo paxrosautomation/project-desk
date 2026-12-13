@@ -23,14 +23,23 @@ const ExtractionSchema = z.object({
 	),
 });
 
-const SYSTEM_PROMPT = `You extract action items and open questions from meeting notes.
-Only include things that are actually in the notes. Do not invent tasks.
-- owner: the person responsible. Use "Unassigned" if nobody is named.
-- dueDate: only if the notes mention a deadline. Copy it as written (e.g. "Friday").
-- status: "Not started" unless the notes say otherwise.
-- priority: judge from urgency in the notes. Use "Medium" if unclear.
+const SYSTEM_PROMPT = `You extract action items and open questions from meeting notes, RFIs and project correspondence for architecture, engineering and survey projects.
+
+Rules:
+- Only include what is actually in the notes. Never invent tasks, owners, dates or questions.
+- An action item is something a person still needs to do. Decisions, status updates and finished work are not action items unless they leave something to do.
+- If the notes contain no action items, return an empty list for actionItems. Do the same for openQuestions.
+- Each action item is ONE task. If a sentence assigns several tasks, split them. Never list the same task twice.
+- owner: the person named as responsible. Use "Unassigned" if nobody is named, or if the notes say "someone", "the team" or "we" without naming a person. Do not guess an owner from context.
+- dueDate: only if the notes state a deadline. Copy it as written (for example "Friday" or "23 Dec"). Leave it out otherwise. Do not convert relative dates.
+- status: "Not started" unless the notes say work has begun ("In progress") or is finished ("Done").
+- priority: "High" if the notes call it urgent, critical or blocking, or tie it to a hard deadline. "Low" if the notes say it can wait. Otherwise "Medium".
+- openQuestions: questions raised in the notes that are still unanswered. Skip rhetorical questions and questions the notes answer.
 - askedBy: who raised the question. Use "Unknown" if not stated.
-- Number ids from 1 in each list.`;
+- Number ids from 1 in each list.
+
+Example notes: "Sam will send the survey to the city by Friday. Someone should check the setback. Lee asked: is the easement recorded?"
+Example result: two action items (Sam sends the survey, due "Friday", owner "Sam"; check the setback, owner "Unassigned", no dueDate) and one open question ("Is the easement recorded?", askedBy "Lee").`;
 
 // Notes longer than this are rejected before we spend money calling Claude.
 const MAX_NOTES_LENGTH = 20000;
