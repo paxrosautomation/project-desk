@@ -32,6 +32,20 @@ Only include things that are actually in the notes. Do not invent tasks.
 - askedBy: who raised the question. Use "Unknown" if not stated.
 - Number ids from 1 in each list.`;
 
+// Notes longer than this are rejected before we spend money calling Claude.
+const MAX_NOTES_LENGTH = 20000;
+
+function jsonError(message: string, status: number): Response {
+	return Response.json({ error: message }, { status });
+}
+
+// Pull the notes out of the request body. Returns "" if the body is not what we expect.
+function readNotes(body: unknown): string {
+	if (typeof body !== "object" || body === null) return "";
+	const notes = (body as { notes?: unknown }).notes;
+	return typeof notes === "string" ? notes.trim() : "";
+}
+
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
 		const url = new URL(request.url);
@@ -40,24 +54,43 @@ export default {
 			return new Response("Not found", { status: 404 });
 		}
 
-		const body = (await request.json()) as { notes: string };
-
-		const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-
-		const response = await client.beta.messages.parse({
-			model: "claude-sonnet-5-5",
-			max_tokens: 16000,
-			betas: ["server-side-fallback-2026-07-01"],
-			fallbacks: "default",
-			system: SYSTEM_PROMPT,
-			messages: [{ role: "user", content: body.notes }],
-			output_config: { format: zodOutputFormat(ExtractionSchema) },
-		});
-
-		if (response.stop_reason === "refusal" || !response.parsed_output) {
-			return Response.json({ error: "Could not extract from these notes" }, { status: 502 });
+		let body: unknown;
+		try {
+			body = await request.json();
+		} catch {
+			return jsonError("The request body must be valid JSON.", 400);
 		}
 
-		return Response.json(response.parsed_output);
+		const notes = readNotes(body);
+		if (!notes) {
+			return jsonError("Please include some notes to extract from.", 400);
+		}
+		if (notes.length > MAX_NOTES_LENGTH) {
+			return jsonError(`Notes are too long. Keep them under ${MAX_NOTES_LENGTH} characters.`, 413);
+		}
+
+		try {
+			const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+
+			const response = await client.beta.messages.parse({
+				model: "claude-sonnet-5-5",
+				max_tokens: 16000,
+				betas: ["server-side-fallback-2026-07-01"],
+				fallbacks: "default",
+				system: SYSTEM_PROMPT,
+				messages: [{ role: "user", content: notes }],
+				output_config: { format: zodOutputFormat(ExtractionSchema) },
+			});
+
+			if (response.stop_reason === "refusal" || !response.parsed_output) {
+				return jsonError("Could not extract from these notes", 502);
+			}
+
+			return Response.json(response.parsed_output);
+		} catch (err) {
+			// Log the real error for us (visible in Worker logs); send the user a safe message.
+			console.error("Claude request failed", err);
+			return jsonError("The AI service is unavailable right now. Please try again.", 502);
+		}
 	},
 } satisfies ExportedHandler<Env>;
