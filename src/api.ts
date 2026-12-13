@@ -8,10 +8,12 @@ export async function extractFromNotes(notes: string): Promise<ExtractionResult>
   })
 
   if (!response.ok) {
-    throw new Error(`Server error: ${response.status}`)
+    // The Worker sends { error: "..." } for problems it knows about (empty or too-long notes, AI down).
+    const errorBody = (await response.json().catch(() => null)) as { error?: string } | null
+    throw new Error(errorBody?.error ?? `Server error: ${response.status}`)
   }
 
-    const data: unknown = await response.json()
+  const data: unknown = await response.json()
 
   const result = ExtractionResultSchema.safeParse(data)
   if (!result.success) {
