@@ -15,7 +15,7 @@ async function send(path: string, init?: RequestInit): Promise<Response> {
 }
 
 function postNotes(body: string): Promise<Response> {
-	return send("/extract", {
+	return send("/api/extract", {
 		method: "POST",
 		headers: { "Content-Type": "application/json" },
 		body,
@@ -23,14 +23,14 @@ function postNotes(body: string): Promise<Response> {
 }
 
 // None of these tests call Claude: every case is rejected before the API call.
-describe("POST /extract request checks", () => {
+describe("POST /api/extract request checks", () => {
 	it("returns 404 for an unknown path", async () => {
-		const response = await send("/nope", { method: "POST" });
+		const response = await send("/api/nope", { method: "POST" });
 		expect(response.status).toBe(404);
 	});
 
-	it("returns 404 for GET /extract", async () => {
-		const response = await send("/extract");
+	it("returns 404 for GET /api/extract", async () => {
+		const response = await send("/api/extract");
 		expect(response.status).toBe(404);
 	});
 
@@ -54,7 +54,7 @@ describe("POST /extract request checks", () => {
 });
 
 function postAsk(body: unknown): Promise<Response> {
-	return send("/ask", {
+	return send("/api/ask", {
 		method: "POST",
 		headers: { "Content-Type": "application/json" },
 		body: typeof body === "string" ? body : JSON.stringify(body),
@@ -62,7 +62,7 @@ function postAsk(body: unknown): Promise<Response> {
 }
 
 // Same rule: every case is rejected before the Claude call.
-describe("POST /ask request checks", () => {
+describe("POST /api/ask request checks", () => {
 	const notes = "Sam will send the survey by Friday.";
 
 	it("returns 400 when the body is not valid JSON", async () => {
