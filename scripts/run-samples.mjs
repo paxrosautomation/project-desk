@@ -7,7 +7,7 @@
 import { readdir, readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 
-const WORKER_URL = process.env.WORKER_URL ?? 'http://localhost:8787/extract'
+const WORKER_URL = process.env.WORKER_URL ?? 'http://localhost:8787/api/extract'
 const STATUSES = ['Not started', 'In progress', 'Done']
 const PRIORITIES = ['High', 'Medium', 'Low']
 

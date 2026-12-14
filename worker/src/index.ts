@@ -48,6 +48,17 @@ function jsonError(message: string, status: number): Response {
 	return Response.json({ error: message }, { status });
 }
 
+// True if this visitor is still under the rate limit (see "ratelimits" in wrangler.jsonc).
+// Checked right before each Claude call, so only requests that would cost money count.
+// cf-connecting-ip is the visitor's IP address, added by Cloudflare.
+async function underRateLimit(request: Request, env: Env): Promise<boolean> {
+	const visitor = request.headers.get("cf-connecting-ip") ?? "local";
+	const { success } = await env.RATE_LIMITER.limit({ key: visitor });
+	return success;
+}
+
+const TOO_MANY = "Too many requests. Please wait a minute and try again.";
+
 // The exact sentence Claude must use when the notes don't answer a question.
 // (Not exported: in a Worker, every export of this file must be a request handler.)
 const NOT_IN_NOTES = "That isn't covered in the notes.";
@@ -128,6 +139,10 @@ async function handleExtract(request: Request, env: Env): Promise<Response> {
 		return jsonError(`Notes are too long. Keep them under ${MAX_NOTES_LENGTH} characters.`, 413);
 	}
 
+	if (!(await underRateLimit(request, env))) {
+		return jsonError(TOO_MANY, 429);
+	}
+
 	try {
 		const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
 
@@ -179,6 +194,10 @@ async function handleAsk(request: Request, env: Env): Promise<Response> {
 		return jsonError(`Questions must be under ${MAX_QUESTION_LENGTH} characters.`, 413);
 	}
 
+	if (!(await underRateLimit(request, env))) {
+		return jsonError(TOO_MANY, 429);
+	}
+
 	try {
 		const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
 
@@ -214,10 +233,12 @@ export default {
 	async fetch(request, env): Promise<Response> {
 		const url = new URL(request.url);
 
-		if (request.method === "POST" && url.pathname === "/extract") {
+		// Only /api/* reaches this code (see run_worker_first in wrangler.jsonc).
+		// Everything else is the website, served from ../dist.
+		if (request.method === "POST" && url.pathname === "/api/extract") {
 			return handleExtract(request, env);
 		}
-		if (request.method === "POST" && url.pathname === "/ask") {
+		if (request.method === "POST" && url.pathname === "/api/ask") {
 			return handleAsk(request, env);
 		}
 		return new Response("Not found", { status: 404 });
