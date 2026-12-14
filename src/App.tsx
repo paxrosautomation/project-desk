@@ -6,6 +6,7 @@ import ExtractButton from './components/ExtractButton'
 import ActionItemList from './components/ActionItemList'
 import './App.css'
 import OpenQuestionList from './components/OpenQuestionList'
+import AskBox from './components/AskBox'
 
 function App() {
   const [notes, setNotes] = useState('')
@@ -13,6 +14,9 @@ function App() {
   const [questions, setQuestions] = useState<OpenQuestion[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // The notes the current results came from. Follow-up questions use these,
+  // so editing the text box afterwards doesn't change what the chat is about.
+  const [extractedNotes, setExtractedNotes] = useState<string | null>(null)
   async function handleExtract() {
     setLoading(true)
     setError(null)
@@ -20,6 +24,7 @@ function App() {
       const result = await extractFromNotes(notes)
       setItems(result.actionItems)
       setQuestions(result.openQuestions)
+      setExtractedNotes(notes)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong.')
     } finally {
@@ -43,6 +48,8 @@ function App() {
       <ActionItemList items={items} />
       <h2>Open Questions</h2>
       <OpenQuestionList questions={questions} />
+      {/* key={...} gives a fresh, empty chat whenever new notes are extracted */}
+      {extractedNotes && <AskBox key={extractedNotes} notes={extractedNotes} />}
     </main>
   )
 }

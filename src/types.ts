@@ -17,3 +17,8 @@ export type ExtractionResult = {
   actionItems: ActionItem[]
   openQuestions: OpenQuestion[]
 }
+// One turn in the follow-up chat. "user" is the PM, "assistant" is Claude.
+export type ChatMessage = {
+  role: 'user' | 'assistant'
+  content: string
+}
