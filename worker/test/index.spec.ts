@@ -52,3 +52,38 @@ describe("POST /extract request checks", () => {
 		expect(data.error).toContain("too long");
 	});
 });
+
+function postAsk(body: unknown): Promise<Response> {
+	return send("/ask", {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: typeof body === "string" ? body : JSON.stringify(body),
+	});
+}
+
+// Same rule: every case is rejected before the Claude call.
+describe("POST /ask request checks", () => {
+	const notes = "Sam will send the survey by Friday.";
+
+	it("returns 400 when the body is not valid JSON", async () => {
+		expect((await postAsk("not json")).status).toBe(400);
+	});
+
+	it("returns 400 when notes or question are missing or blank", async () => {
+		expect((await postAsk({ question: "Who sends the survey?" })).status).toBe(400);
+		expect((await postAsk({ notes })).status).toBe(400);
+		expect((await postAsk({ notes, question: "   " })).status).toBe(400);
+	});
+
+	it("returns 400 when history is malformed", async () => {
+		expect((await postAsk({ notes, question: "Who?", history: "hi" })).status).toBe(400);
+		expect(
+			(await postAsk({ notes, question: "Who?", history: [{ role: "system", content: "x" }] })).status,
+		).toBe(400);
+	});
+
+	it("returns 413 when the question is too long", async () => {
+		const response = await postAsk({ notes, question: "a".repeat(1001) });
+		expect(response.status).toBe(413);
+	});
+});

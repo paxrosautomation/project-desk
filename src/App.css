@@ -93,3 +93,56 @@ main {
   padding: 0.75rem;
   border-radius: 6px;
 }
+.ask {
+  margin-top: 40px;
+}
+
+.chat {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-message {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.chat-message.user {
+  background: var(--accent-bg, transparent);
+}
+
+.chat-role {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.chat-message p {
+  margin: 4px 0 0;
+}
+
+.ask-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.ask-form input {
+  flex: 1;
+  font: inherit;
+  font-size: 16px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.ask-form .extract-button {
+  margin: 0;
+}
