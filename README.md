@@ -7,8 +7,9 @@ Project managers paste meeting notes or an RFI into Project Desk. It uses Claude
 
 Then they can **ask follow-up questions** ("What's blocking the permit?") and get answers taken only from their notes. If the notes don't cover a question, the app says so instead of guessing.
 
+**Live demo:** https://project-desk-worker.natevictor01.workers.dev/
+
 <!-- TODO (Nate): add a screenshot here, e.g. ![Project Desk screenshot](docs/screenshot.png) -->
-<!-- TODO (Nate): add the live URL here once the app is deployed -->
 
 ## Why
 Architecture, engineering and survey projects produce a lot of meeting notes and RFIs.
@@ -136,4 +137,4 @@ Check these in order:
 3. **Claude Console and the Anthropic status page:** an expired key, no credit left, the spend limit reached, or an outage on Anthropic's side.
 
 ## Status
-Working: paste notes, extract action items and open questions, ask follow-up questions grounded in the notes, validated input and AI output, rate limit, tested prompt. Next: deploy and add the live link.
+Working and deployed: paste notes, extract action items and open questions, ask follow-up questions grounded in the notes, validated input and AI output, rate limit, tested prompt.
